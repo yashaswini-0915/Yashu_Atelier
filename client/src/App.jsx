@@ -1,12 +1,15 @@
 import Navbar from "./Components/Navbar";
 import Hero from "./Components/Hero";
-import "./App.css";
+import Collections from "./Components/Collections";
+import Footer from "./Components/Footer";
 
 function App() {
   return (
     <>
       <Navbar />
       <Hero />
+      <Collections />
+      <Footer />
     </>
   );
 }
