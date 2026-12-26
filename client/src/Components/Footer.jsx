@@ -2,11 +2,11 @@ import "./Footer.css";
 
 function Footer() {
   return (
-    <footer className="footer" id="contact">
+    <footer className="footer" id="footer">
 
       <div className="footer-container">
 
-        {/* Brand Information */}
+        {/* Brand Section */}
         <div className="footer-brand">
           <h2>YASHU ATELIER</h2>
 
@@ -19,7 +19,7 @@ function Footer() {
           </p>
         </div>
 
-        {/* Quick Links */}
+        {/* Explore Links */}
         <div className="footer-links">
           <h3>Explore</h3>
 
@@ -29,7 +29,7 @@ function Footer() {
           <a href="#contact">Contact</a>
         </div>
 
-        {/* Collections */}
+        {/* Collection Links */}
         <div className="footer-links">
           <h3>Our Collections</h3>
 
@@ -40,7 +40,7 @@ function Footer() {
           <a href="#collections">Custom Designs</a>
         </div>
 
-        {/* Contact */}
+        {/* Contact Section */}
         <div className="footer-contact">
           <h3>Get In Touch</h3>
 
@@ -68,13 +68,9 @@ function Footer() {
 
       {/* Copyright */}
       <div className="footer-bottom">
-        <p>
-          © 2026 Yashu Atelier. All Rights Reserved.
-        </p>
+        <p>© 2026 Yashu Atelier. All Rights Reserved.</p>
 
-        <p>
-          Made with ♡ and creativity.
-        </p>
+        <p>Made with ♡ and creativity.</p>
       </div>
 
     </footer>

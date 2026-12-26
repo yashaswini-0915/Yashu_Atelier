@@ -23,7 +23,7 @@ const collections = [
     id: 4,
     name: "A-Line Kurtas",
     category: "Everyday Grace",
-    image: "https://images.unsplash.com/photo-1583391733956-6c78276477e3?w=800",
+    image: "https://tse4.mm.bing.net/th/id/OIP.7t7v4XmXRrDeQYltpd4okgAAAA?r=0&pid=Api&h=220&P=0",
   },
   {
     id: 5,
@@ -53,9 +53,10 @@ function Collections() {
 
       <div className="collections-grid">
         {collections.map((item) => (
-          <div className="collections-card" key={item.id}>
+          <div className="collection-card" key={item.id}>
             <img src={item.image} alt={item.name} />
-            <div className="collections-overlay">
+
+            <div className="collection-overlay">
               <span>{item.category}</span>
               <h3>{item.name}</h3>
               <button>Explore Collection ↗</button>
