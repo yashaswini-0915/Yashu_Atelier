@@ -11,6 +11,7 @@ import Footer from "./Components/Footer";
 
 import Shop from "./Pages/Shop";
 import ProductDetails from "./Pages/ProductDetails";
+import ShoppingBag from "./Pages/ShoppingBag";
 
 function Home() {
   return (
@@ -31,13 +32,22 @@ function App() {
       <Navbar />
 
       <Routes>
+        {/* HOME */}
         <Route path="/" element={<Home />} />
 
+        {/* SHOP */}
         <Route path="/shop" element={<Shop />} />
 
+        {/* PRODUCT DETAILS */}
         <Route
           path="/product/:id"
           element={<ProductDetails />}
+        />
+
+        {/* SHOPPING BAG */}
+        <Route
+          path="/bag"
+          element={<ShoppingBag />}
         />
       </Routes>
 

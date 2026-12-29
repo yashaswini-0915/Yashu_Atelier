@@ -123,6 +123,8 @@ function ProductDetails() {
     );
   }
 
+  // ADD PRODUCT TO BAG
+
   const addToBag = () => {
     const existingBag = JSON.parse(
       localStorage.getItem("yashuBag") || "[]"
@@ -144,9 +146,15 @@ function ProductDetails() {
       });
     }
 
+    // SAVE BAG
     localStorage.setItem(
       "yashuBag",
       JSON.stringify(existingBag)
+    );
+
+    // UPDATE NAVBAR BAG COUNT
+    window.dispatchEvent(
+      new Event("yashuBagUpdated")
     );
 
     alert(`${product.name} added to your bag!`);
@@ -157,12 +165,16 @@ function ProductDetails() {
 
       <div className="product-details-container">
 
+        {/* PRODUCT IMAGE */}
+
         <div className="product-details-image">
           <img
             src={product.image}
             alt={product.name}
           />
         </div>
+
+        {/* PRODUCT INFORMATION */}
 
         <div className="product-details-info">
 
@@ -172,26 +184,37 @@ function ProductDetails() {
 
           <h1>{product.name}</h1>
 
-          <h2>
+          {/* PRICE */}
+
+          <h2 className="product-price">
             ₹{product.price.toLocaleString("en-IN")}
           </h2>
+
+          {/* DESCRIPTION */}
 
           <p className="product-description">
             {product.description}
           </p>
 
+          {/* FABRIC */}
+
           <div className="product-fabric-details">
             <strong>Fabric:</strong> {product.fabric}
           </div>
 
+          {/* SIZE */}
+
           <div className="size-selection">
+
             <h3>Select Size</h3>
 
             <div className="size-options">
+
               {["XS", "S", "M", "L", "XL", "XXL"].map(
                 (size) => (
                   <button
                     key={size}
+                    type="button"
                     className={
                       selectedSize === size
                         ? "active-size"
@@ -203,14 +226,21 @@ function ProductDetails() {
                   </button>
                 )
               )}
+
             </div>
+
           </div>
 
+          {/* QUANTITY */}
+
           <div className="quantity-selection">
+
             <h3>Quantity</h3>
 
             <div className="quantity-controls">
+
               <button
+                type="button"
                 onClick={() =>
                   setQuantity(Math.max(1, quantity - 1))
                 }
@@ -221,25 +251,39 @@ function ProductDetails() {
               <span>{quantity}</span>
 
               <button
-                onClick={() => setQuantity(quantity + 1)}
+                type="button"
+                onClick={() =>
+                  setQuantity(quantity + 1)
+                }
               >
                 +
               </button>
+
             </div>
+
           </div>
 
+          {/* ADD TO BAG */}
+
           <button
+            type="button"
             className="add-to-bag-btn"
             onClick={addToBag}
           >
             ADD TO BAG
           </button>
 
-          <Link to="/shop" className="back-to-shop">
+          {/* CONTINUE SHOPPING */}
+
+          <Link
+            to="/shop"
+            className="back-to-shop"
+          >
             ← Continue Shopping
           </Link>
 
         </div>
+
       </div>
 
     </section>

@@ -1,8 +1,46 @@
-import React, { useState } from "react";
+
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import "./Navbar.css";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [bagCount, setBagCount] = useState(0);
+
+  // GET BAG COUNT
+  const updateBagCount = () => {
+    const savedBag = JSON.parse(
+      localStorage.getItem("yashuBag") || "[]"
+    );
+
+    const count = savedBag.reduce(
+      (total, item) => total + item.quantity,
+      0
+    );
+
+    setBagCount(count);
+  };
+
+  // LISTEN FOR BAG UPDATES
+  useEffect(() => {
+    updateBagCount();
+
+    window.addEventListener(
+      "yashuBagUpdated",
+      updateBagCount
+    );
+
+    window.addEventListener("storage", updateBagCount);
+
+    return () => {
+      window.removeEventListener(
+        "yashuBagUpdated",
+        updateBagCount
+      );
+
+      window.removeEventListener("storage", updateBagCount);
+    };
+  }, []);
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -11,12 +49,12 @@ function Navbar() {
   return (
     <nav className="navbar">
 
-      {/* Logo */}
-      <div className="logo">
+      {/* LOGO */}
+      <Link to="/" className="logo" onClick={closeMenu}>
         YASHU <span>ATELIER</span>
-      </div>
+      </Link>
 
-      {/* Hamburger Button */}
+      {/* HAMBURGER */}
       <button
         className="menu-toggle"
         onClick={() => setMenuOpen(!menuOpen)}
@@ -26,31 +64,50 @@ function Navbar() {
         {menuOpen ? "✕" : "☰"}
       </button>
 
-      {/* Navigation Links */}
+      {/* NAVIGATION LINKS */}
       <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
+
         <li>
-          <a href="#home" onClick={closeMenu}>Home</a>
+          <Link to="/" onClick={closeMenu}>
+            Home
+          </Link>
         </li>
 
         <li>
-          <a href="#collections" onClick={closeMenu}>Collections</a>
+          <Link to="/shop" onClick={closeMenu}>
+            Collections
+          </Link>
         </li>
 
         <li>
-          <a href="#about" onClick={closeMenu}>Our Story</a>
+          <Link to="/#about" onClick={closeMenu}>
+            Our Story
+          </Link>
         </li>
 
         <li>
-          <a href="#contact" onClick={closeMenu}>Contact</a>
+          <Link to="/#contact" onClick={closeMenu}>
+            Contact
+          </Link>
         </li>
+
       </ul>
 
-      {/* Navbar Actions */}
+      {/* NAVBAR ACTIONS */}
       <div className="nav-actions">
-        <button type="button" aria-label="Wishlist">♡</button>
-        <button type="button" aria-label="Shopping bag">
-          Bag (0)
+
+        <button type="button" aria-label="Wishlist">
+          ♡
         </button>
+
+        <Link
+          to="/bag"
+          className="bag-link"
+          onClick={closeMenu}
+        >
+          Bag ({bagCount})
+        </Link>
+
       </div>
 
     </nav>
